@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 
+import numpy
+print("Numpy Version: ")
+print(numpy.version.version)
+
+
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image, CameraInfo
@@ -20,6 +25,21 @@ from object_detection_rgbd.config.coco_classes_with_colors import (
     CLASS_COLORS,
 )
 from object_detection_rgbd.utils.visualization import draw_annotations
+
+from rclpy.qos import QoSProfile, QoSReliabilityPolicy
+from sensor_msgs.msg import Image
+import message_filters
+
+
+
+
+
+
+# Create a QoS profile with Best Effort reliability
+qos_profile = QoSProfile(
+    depth=10,
+    reliability=QoSReliabilityPolicy.BEST_EFFORT
+)
 
 
 class ObjectDetection3DNode(Node):
@@ -177,7 +197,13 @@ class ObjectDetection3DNode(Node):
 
         # Initialize Subscribers and Publishers
         if not self.use_rgbd:
-            self.image_sub = message_filters.Subscriber(self, Image, self.image_topic)
+            # self.image_sub = message_filters.Subscriber(self, Image, self.image_topic)
+            self.image_sub = message_filters.Subscriber(
+                self,
+                Image,
+                self.image_topic,
+                qos_profile=qos_profile
+            )
             self.get_logger().info(f"Subscribed to image topic: {self.image_topic}")
 
         if self.publish_3d:
@@ -195,8 +221,15 @@ class ObjectDetection3DNode(Node):
                 self.rgbd_sub.registerCallback(self.rgbd_callback)
                 self.get_logger().info(f"Subscribed to RGBD topic: {self.rgbd_topic}")
             else:
+                # self.depth_sub = message_filters.Subscriber(
+                #     self, Image, self.depth_image_topic
+                # )
+
                 self.depth_sub = message_filters.Subscriber(
-                    self, Image, self.depth_image_topic
+                    self,
+                    Image,
+                    self.depth_image_topic,
+                    qos_profile=qos_profile
                 )
 
                 self.get_logger().info(

@@ -15,9 +15,13 @@ def generate_launch_description():
         parameters=[
             {
                 "use_sim_time": use_sim_time,
-                "image_topic": "/camera/color/image_raw",
-                "depth_image_topic": "/camera/aligned_depth_to_color/image_raw",
-                "camera_info_topic": "/camera/depth/camera_info",
+                # "image_topic": "/camera/color/image_raw",
+                "image_topic": "/roof_rgbd_camera/ir/image_raw",
+                # "image_topic": "/rgb_camera/rgb/image_raw",
+                # "depth_image_topic": "/camera/aligned_depth_to_color/image_raw",
+                "depth_image_topic": "/roof_rgbd_camera/depth/image_raw",
+                # "camera_info_topic": "/camera/depth/camera_info",
+                "camera_info_topic": "/roof_rgbd_camera/depth/camera_info",
                 "rgbd_topic": "/camera/rgbd",
                 "use_rgbd": False,  # Whether to subscribe to rgbd topic instead of image and depth topics
                 # Publishers
@@ -26,8 +30,10 @@ def generate_launch_description():
                 "publish_markers_topic": "/detected_objects_3d",
                 "output_pointcloud_topic": "/detected_objects_pointcloud",
                 # Detection Model Parameters
-                "model_type": "detr",
-                "model_name": "facebook/detr-resnet-50",
+                # "model_type": "detr",
+                # "model_name": "facebook/detr-resnet-50",
+                "model_type": "yolov5",
+                "model_name": "yolov5m",
                 "use_gpu": True,
                 "confidence_threshold": 0.9,
                 # 'filter_classes': ['person'],

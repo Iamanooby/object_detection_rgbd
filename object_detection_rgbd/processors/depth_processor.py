@@ -116,6 +116,7 @@ class DepthProcessor(BaseProcessor):
             marker.action = Marker.ADD
             marker.pose.orientation.w = 1.0
             marker.scale.x = 0.01
+            marker.text = class_id
 
             # Get color for the class
             color = self.class_colors.get(class_id, [255, 255, 255])
