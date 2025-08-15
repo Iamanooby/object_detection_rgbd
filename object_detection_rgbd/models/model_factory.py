@@ -2,7 +2,7 @@ from typing import Dict, Any
 from .base_model import BaseModel
 from .hf_model import DetrModel, YolosModel
 from .yolov5_model import YoloV5Model
-
+from .yolov11_model import YoloV11Model  # Assuming yolov11 is an alias for yolov5 in this context
 
 class ModelFactory:
     @staticmethod
@@ -15,5 +15,7 @@ class ModelFactory:
             return YolosModel(config)
         elif model_type == "yolov5":
             return YoloV5Model(config)
+        elif model_type == "yolov11":
+            return YoloV11Model(config)
         else:
             raise ValueError(f"Unsupported model type: {model_type}")

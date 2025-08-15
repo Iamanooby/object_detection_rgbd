@@ -32,8 +32,8 @@ def generate_launch_description():
                 # Detection Model Parameters
                 # "model_type": "detr",
                 # "model_name": "facebook/detr-resnet-50",
-                "model_type": "yolov5",
-                "model_name": "yolov5s",
+                "model_type": "yolov11",
+                "model_name": "yolo11n.pt",
                 "use_gpu": True,
                 "confidence_threshold": 0.9,
                 # 'filter_classes': ['person'],
