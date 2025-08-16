@@ -30,7 +30,7 @@ class YoloV5Model(BaseModel):
         self.model_name = config.get("model_name", "yolov5s")
         self.device = (
             "cuda"
-            if config.get("use_gpu", False) and torch.cuda.is_available()
+            if config.get("use_gpu", True) and torch.cuda.is_available()
             else "cpu"
         )
         self.confidence_threshold = config.get("confidence_threshold", 0.25)
