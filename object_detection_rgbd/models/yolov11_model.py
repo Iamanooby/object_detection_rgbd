@@ -30,7 +30,7 @@ class YoloV11Model(BaseModel):
         self.model_name = config.get("model_name", "yolo11n.pt")
         self.device = (
             "cuda"
-            if config.get("use_gpu", False)
+            if config.get("use_gpu", True)
             else "cpu"
         )
         self.confidence_threshold = config.get("confidence_threshold", 0.25)
