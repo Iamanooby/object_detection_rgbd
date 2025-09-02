@@ -16,12 +16,12 @@ def generate_launch_description():
             {
                 "use_sim_time": use_sim_time,
                 # "image_topic": "/camera/color/image_raw",
-                "image_topic": "/camera/camera/color/image_raw",
+                "image_topic": "/roof_rgbd_camera/ir/image_raw",
                 # "image_topic": "/rgb_camera/rgb/image_raw",
                 # "depth_image_topic": "/camera/aligned_depth_to_color/image_raw",
-                "depth_image_topic": "/camera/camera/aligned_depth_to_color/image_raw",
+                "depth_image_topic": "/roof_rgbd_camera/depth/image_raw",
                 # "camera_info_topic": "/camera/depth/camera_info",
-                "camera_info_topic": "/camera/camera/aligned_depth_to_color/camera_info",
+                "camera_info_topic": "/roof_rgbd_camera/depth/camera_info",
                 "rgbd_topic": "/camera/rgbd",
                 "use_rgbd": False,  # Whether to subscribe to rgbd topic instead of image and depth topics
                 # Publishers
